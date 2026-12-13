@@ -1965,7 +1965,11 @@ const SEO = {
       .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
     return (t || 'uygulama') + '-' + a.id;
   },
-  url(a) { return this.origin + 'app/' + this.slug(a); },
+  /* Yönlendirme (rewrite) yapmayan sunucularda /app/<slug> yolu 404 verir ve
+     paylaşılan bağlantı hiç açılmaz. Bu yüzden her zaman /api.php?u= biçimini
+     üretiyoruz; openFromUrl() bu biçimi zaten destekliyor ve ek sunucu
+     ayarı (ör. .htaccess) gerektirmiyor. */
+  url(a) { return this.origin + '?u=app/' + this.slug(a); },
   setTitle(txt) { document.title = txt; },
   productJsonLd(a) {
     return {
